@@ -1,0 +1,34 @@
+name: HG ServiceDesk izvoz
+
+on:
+  push:
+    branches:
+      - izvoz
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  izvoz:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Preuzmi build
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: hg-servicedesk-windows-x64
+          run-id: 50903480717
+          github-token: ${{ github.token }}
+          path: dist
+
+      - name: Objavi na granu build-izlaz
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd dist && zip -qr ../hg-servicedesk-windows-x64.zip . && cd ..
+          mkdir out && mv hg-servicedesk-windows-x64.zip out/ && cd out
+          sha256sum hg-servicedesk-windows-x64.zip > SHA256.txt
+          git init -q -b build-izlaz
+          git -c user.name="HG Plus" -c user.email="bane@hgplus.rs" add .
+          git -c user.name="HG Plus" -c user.email="bane@hgplus.rs" commit -qm "HG ServiceDesk Windows build 50903480717"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:build-izlaz
