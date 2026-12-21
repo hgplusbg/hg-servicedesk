@@ -2533,7 +2533,28 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+fn apply_hg_servicedesk_branding() {
+    *config::APP_NAME.write().unwrap() = "HG ServiceDesk".to_owned();
+    let mut overwrite = config::OVERWRITE_SETTINGS.write().unwrap();
+    for (k, v) in [
+        ("custom-rendezvous-server", "servicedesk.hgplus.rs"),
+        ("relay-server", "servicedesk.hgplus.rs"),
+        ("api-server", "https://servicedesk.hgplus.rs"),
+        ("key", "TC85FFewiXB9cIyhPxLkC49USfmlbLZlbISeZSWbQRY="),
+        ("enable-check-update", "N"),
+        ("allow-auto-update", "N"),
+    ] {
+        overwrite.insert(k.to_owned(), v.to_owned());
+    }
+    drop(overwrite);
+    let mut builtin = config::BUILTIN_SETTINGS.write().unwrap();
+    for k in ["hide-server-settings", "hide-proxy-settings", "hide-powered-by-me"] {
+        builtin.insert(k.to_owned(), "Y".to_owned());
+    }
+}
+
 pub fn load_custom_client() {
+    apply_hg_servicedesk_branding();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
