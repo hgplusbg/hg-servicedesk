@@ -2534,7 +2534,8 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 fn apply_hg_servicedesk_branding() {
-    *config::APP_NAME.write().unwrap() = "HG ServiceDesk".to_owned();
+    // RustDesk dozvoljava samo slova, brojeve, - i _ u nazivu programa (servis, folder, registar)
+    *config::APP_NAME.write().unwrap() = "HG-ServiceDesk".to_owned();
     let mut overwrite = config::OVERWRITE_SETTINGS.write().unwrap();
     for (k, v) in [
         ("custom-rendezvous-server", "servicedesk.hgplus.rs"),
