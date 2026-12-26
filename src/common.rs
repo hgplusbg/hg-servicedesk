@@ -1067,6 +1067,10 @@ pub fn is_modifier(evt: &KeyEvent) -> bool {
 }
 
 pub fn check_software_update() {
+    // HG ServiceDesk se ne ažurira sa rustdesk.com: ažuriranja dolaze sa podrska.hgplus.rs (azuriranje.ps1)
+    if true {
+        return;
+    }
     if is_custom_client() {
         return;
     }
@@ -1186,6 +1190,10 @@ fn process_software_update_check_response(bytes: Bytes) -> ResultType<()> {
 // Because the url is always `https://api.rustdesk.com/version/latest`.
 #[tokio::main(flavor = "current_thread")]
 pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
+    // HG ServiceDesk: nikad ne nudi zvanični RustDesk (to bi zamenilo naš program)
+    if true {
+        return Ok(());
+    }
     let (request, url) =
         hbb_common::version_check_request(hbb_common::VER_TYPE_RUSTDESK_CLIENT.to_string());
     let proxy_conf = Config::get_socks();
