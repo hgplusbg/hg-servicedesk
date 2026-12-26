@@ -467,6 +467,8 @@ pub struct Connection<'a> {
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     start_cm_ipc_para: Option<StartCmIpcPara>,
     auto_disconnect_timer: Option<(Instant, u64)>,
+    // HG ServiceDesk: ograničenje trajanja veze za probne naloge (početak, minuta, poruka) – postavlja ga upit panelu posle prijave
+    hg_proba: Arc<std::sync::Mutex<Option<(Instant, u64, String)>>>,
     authed_conn_id: Option<self::raii::AuthedConnID>,
     file_remove_log_control: FileRemoveLogControl,
     last_supported_encoding: Option<SupportedEncoding>,
@@ -702,6 +704,7 @@ impl Connection<'_> {
                 tx_from_cm,
             }),
             auto_disconnect_timer: None,
+            hg_proba: Arc::new(std::sync::Mutex::new(None)),
             authed_conn_id: None,
             file_remove_log_control: FileRemoveLogControl::new(id),
             last_supported_encoding: None,
@@ -1280,6 +1283,12 @@ impl Connection<'_> {
                         conn.turn_on_privacy(impl_key).await;
                     }
                     raii::AuthedConnID::check_wake_lock_on_setting_changed();
+                    let hg_kraj = conn.hg_proba.lock().ok().and_then(|g| g.as_ref().and_then(|(t, m, p)| if t.elapsed().as_secs() >= m * 60 { Some(p.clone()) } else { None }));
+                    if let Some(poruka) = hg_kraj {
+                        conn.send_close_reason_no_retry(&poruka).await;
+                        conn.on_close("HG proba: isteklo vreme", false).await;
+                        break;
+                    }
                     if let Some((instant, minute)) = conn.auto_disconnect_timer.as_ref() {
                         if instant.elapsed().as_secs() > minute * 60 {
                             conn.send_close_reason_no_retry("Connection failed due to inactivity").await;
@@ -1683,6 +1692,35 @@ impl Connection<'_> {
         }
     }
 
+    /// HG ServiceDesk: pita panel podrške da li je onaj ko se povezuje na probnom nalogu i koliko minuta sme.
+    /// Odgovor {"minuta": N, "poruka": "..."}: N > 0 – veza se prekida posle N minuta; N < 0 – odmah; 0 ili greška – bez ograničenja.
+    fn hg_proveri_probu(&self) {
+        let id = self.lr.my_id.clone();
+        if id.is_empty() || !id.chars().all(|c| c.is_ascii_alphanumeric()) {
+            return;
+        }
+        let stanje = self.hg_proba.clone();
+        let pocetak = Instant::now();
+        std::thread::spawn(move || {
+            let url = format!("https://podrska.hgplus.rs/api/proba.php?id={}", id);
+            let odg = crate::hbbs_http::create_http_client_with_url(&url)
+                .get(&url)
+                .timeout(std::time::Duration::from_secs(10))
+                .send()
+                .and_then(|r| r.text());
+            let Ok(tekst) = odg else { return };
+            let Ok(v) = serde_json::from_str::<Value>(&tekst) else { return };
+            let minuta = v["minuta"].as_i64().unwrap_or(0);
+            if minuta == 0 {
+                return;
+            }
+            let poruka = v["poruka"].as_str().unwrap_or("Probni period je istekao.").to_string();
+            if let Ok(mut g) = stanje.lock() {
+                *g = Some((pocetak, if minuta < 0 { 0 } else { minuta as u64 }, poruka));
+            }
+        });
+    }
+
     fn post_conn_audit(&self, v: Value) {
         if self.server_audit_conn.is_empty() {
             return;
@@ -2033,6 +2071,7 @@ impl Connection<'_> {
         }
         self.lr.trusted_device_v2_token.clear();
         self.authorized = true;
+        self.hg_proveri_probu();
         self.unauthorized_id = None;
         // One-time means gone once it has let a peer in, not once that peer
         // leaves. This session's later logins come in on the password the
