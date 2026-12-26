@@ -247,7 +247,7 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 }
 
 /// Verzija HG ServiceDesk-a (prikazuje se u „O programu“; menja se pri svakom izdanju).
-const String hgVerzija = '1.4.2';
+const String hgVerzija = '1.4.3';
 
 class MyTheme {
   MyTheme._();
