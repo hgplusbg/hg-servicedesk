@@ -247,7 +247,7 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
 }
 
 /// Verzija HG ServiceDesk-a (prikazuje se u „O programu“; menja se pri svakom izdanju).
-const String hgVerzija = '1.4.3';
+const String hgVerzija = '1.4.4';
 
 class MyTheme {
   MyTheme._();
@@ -374,6 +374,7 @@ class MyTheme {
   );
 
   static ThemeData lightTheme = ThemeData(
+    fontFamily: 'Geist', // HG Plus: isti font kao na portalima
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
     brightness: Brightness.light,
@@ -473,6 +474,7 @@ class MyTheme {
     ],
   );
   static ThemeData darkTheme = ThemeData(
+    fontFamily: 'Geist', // HG Plus: isti font kao na portalima
     useMaterial3: false,
     brightness: Brightness.dark,
     hoverColor: Color.fromARGB(255, 45, 46, 53),
@@ -1408,13 +1410,14 @@ void msgBoxCommon(OverlayDialogManager dialogManager, String title,
       ));
 }
 
+// HG Plus: boje ikonica računara i korisnika samo iz palete HG Plus računara
+const List<int> _hgBoje = [0x1F8A7D, 0x0A141E, 0x3F6E86, 0x2F5D73, 0x14695F, 0x1A3042];
 Color str2color(String str, [alpha = 0xFF]) {
-  var hash = 160 << 16 + 114 << 8 + 91;
+  var hash = 0;
   for (var i = 0; i < str.length; i += 1) {
-    hash = str.codeUnitAt(i) + ((hash << 5) - hash);
+    hash = (str.codeUnitAt(i) + ((hash << 5) - hash)) & 0x7FFFFFFF;
   }
-  hash = hash % 16777216;
-  return Color((hash & 0xFF7FFF) | (alpha << 24));
+  return Color(_hgBoje[hash % _hgBoje.length] | (0xFF << 24));
 }
 
 Color str2color2(String str, {List<int> existing = const []}) {
@@ -1428,7 +1431,7 @@ Color str2color2(String str, {List<int> existing = const []}) {
     "cyan": Colors.cyan,
     "lime": Colors.lime,
     "teal": Colors.teal,
-    "pink": Colors.pink[200]!,
+    "pink": const Color(0xFF6DBEAD),
     "indigo": Colors.indigo,
     "brown": Colors.brown,
   };
