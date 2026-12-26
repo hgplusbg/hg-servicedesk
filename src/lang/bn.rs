@@ -6,7 +6,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("not_ready_status", "প্রস্তুত নয়। অনুগ্রহ করে আপনার সংযোগ পরীক্ষা করুন"),
         ("ID/Relay Server", "ID/রিলে সার্ভার"),
         ("id_change_tip", "শুধু a-z, A-Z, 0-9, - (ড্যাশ) ও _ (আন্ডারস্কোর) অক্ষর চলবে। প্রথম অক্ষরটি a-z বা A-Z হতে হবে। দৈর্ঘ্য 6 থেকে 16-এর মধ্যে হতে হবে।"),
-        ("Slogan_tip", "এই বিশৃঙ্খল পৃথিবীতে হৃদয় দিয়ে তৈরি!"),
+        ("Slogan_tip", "Daljinska podrška HG Plus računara"),
         ("Build Date", "তৈরির তারিখ"),
         ("Audio Input", "অডিও ইনপুট"),
         ("Hardware Codec", "হার্ডওয়্যার কোডেক"),

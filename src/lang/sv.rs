@@ -44,7 +44,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("id_change_tip", "Endast tecknen a-z, A-Z, 0-9, - (bindestreck) och _ (understreck) är tillåtna. Den första bokstaven måste vara a-z eller A-Z. Längd mellan 6 och 16 tecken."),
         ("Website", "Webbplats"),
         ("About", "Om"),
-        ("Slogan_tip", "Gjord med hjärta i denna kaotiska värld!"),
+        ("Slogan_tip", "Daljinska podrška HG Plus računara"),
         ("Privacy Statement", "Integritetspolicy"),
         ("Mute", "Tysta"),
         ("Build Date", "Byggdatum"),
