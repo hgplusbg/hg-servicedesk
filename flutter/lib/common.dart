@@ -168,10 +168,10 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
   final Color? divider;
 
   static final light = ColorThemeExtension(
-    border: Color(0xFFCCCCCC),
-    border2: Color(0xFFBBBBBB),
+    border: Color(0xFFE2E8F0),
+    border2: Color(0xFFCBD5E1),
     border3: Colors.black26,
-    highlight: Color(0xFFE5E5E5),
+    highlight: Color(0xFFF1F5F9),
     drag_indicator: Colors.grey[800],
     shadow: Colors.black,
     errorBannerBg: Color(0xFFFDEEEB),
@@ -182,13 +182,13 @@ class ColorThemeExtension extends ThemeExtension<ColorThemeExtension> {
   );
 
   static final dark = ColorThemeExtension(
-    border: Color(0xFF555555),
-    border2: Color(0xFFE5E5E5),
+    border: Color(0xFF1E293B),
+    border2: Color(0xFF334155),
     border3: Colors.white24,
-    highlight: Color(0xFF3F3F3F),
+    highlight: Color(0xFF1E293B),
     drag_indicator: Colors.grey,
     shadow: Colors.grey,
-    errorBannerBg: Color(0xFF470F2D),
+    errorBannerBg: Color(0xFF450A0A),
     me: Colors.greenAccent,
     toastBg: Colors.white.withOpacity(0.6),
     toastText: Colors.black,
@@ -252,12 +252,12 @@ const String hgVerzija = '1.4.4';
 class MyTheme {
   MyTheme._();
 
-  static const Color grayBg = Color(0xFFEFEFF2);
+  static const Color grayBg = Color(0xFFF1F5F9); // HG portal: pozadina
   static const Color accent = Color(0xFF1F8A7D); // HG Plus tirkizna
   static const Color accent50 = Color(0x771F8A7D);
   static const Color accent80 = Color(0xAA1F8A7D);
-  static const Color canvasColor = Color(0xFF212121);
-  static const Color border = Color(0xFFCCCCCC);
+  static const Color canvasColor = Color(0xFF0F172A);
+  static const Color border = Color(0xFFE2E8F0);
   static const Color idColor = Color(0xFF6DBEAD);
   static const Color darkGray = Color.fromARGB(255, 148, 148, 148);
   static const Color cmIdColor = Color(0xFF21790B);
@@ -378,7 +378,7 @@ class MyTheme {
     // https://stackoverflow.com/questions/77537315/after-upgrading-to-flutter-3-16-the-app-bar-background-color-button-size-and
     useMaterial3: false,
     brightness: Brightness.light,
-    hoverColor: Color.fromARGB(255, 224, 224, 224),
+    hoverColor: Color(0xFFE2E8F0),
     scaffoldBackgroundColor: Colors.white,
     dialogBackgroundColor: Colors.white,
     appBarTheme: AppBarTheme(
@@ -477,9 +477,9 @@ class MyTheme {
     fontFamily: 'Geist', // HG Plus: isti font kao na portalima
     useMaterial3: false,
     brightness: Brightness.dark,
-    hoverColor: Color.fromARGB(255, 45, 46, 53),
-    scaffoldBackgroundColor: Color(0xFF18191E),
-    dialogBackgroundColor: Color(0xFF18191E),
+    hoverColor: Color(0xFF1E293B),
+    scaffoldBackgroundColor: Color(0xFF0F172A),
+    dialogBackgroundColor: Color(0xFF0F172A),
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
@@ -489,7 +489,7 @@ class MyTheme {
         borderRadius: BorderRadius.circular(18.0),
         side: BorderSide(
           width: 1,
-          color: Color(0xFF24252B),
+          color: Color(0xFF1E293B),
         ),
       ),
     ),
@@ -568,7 +568,7 @@ class MyTheme {
     colorScheme: ColorScheme.dark(
       primary: Color(0xFF6DBEAD),
       secondary: accent,
-      background: Color(0xFF24252B),
+      background: Color(0xFF070B14),
     ),
     popupMenuTheme: PopupMenuThemeData(
         shape: RoundedRectangleBorder(
@@ -1156,7 +1156,7 @@ Widget createDialogContent(String text) {
     spans.add(TextSpan(
       text: match.group(0) ?? '',
       style: const TextStyle(
-        color: Colors.blue,
+        color: MyTheme.accent,
         decoration: TextDecoration.underline,
       ),
       recognizer: TapGestureRecognizer()
