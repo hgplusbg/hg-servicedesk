@@ -477,7 +477,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           await rustDeskWinManager.closeAllSubWindows();
           bind.mainGotoInstall();
         });
-      } else if (bind.mainIsInstalledLowerVersion()) {
+      } else if (false && bind.mainIsInstalledLowerVersion()) { // HG: ažuriranja radi azuriranje.ps1, bez ponude u programu
         return buildInstallCard(
             "Status", "Your installation is lower version.", "Click to upgrade",
             () async {
@@ -629,8 +629,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
                 colors: [
-                  Color.fromARGB(255, 226, 66, 188),
-                  Color.fromARGB(255, 244, 114, 124),
+                  Color(0xFF0A141E), // HG Plus: tamnoplava -> tirkizna
+                  Color(0xFF1F8A7D),
                 ],
               )),
               padding: EdgeInsets.all(20),
